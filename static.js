@@ -1,5 +1,5 @@
 /* Versione statica per GitHub Pages: sostituisce il database di claude.ai con i file nella cartella data/.
-   I dati sono una fotografia: non si aggiornano. Preferiti e sincronizzazione dei progressi non sono disponibili. */
+   I dati vengono copiati ogni mattina dalla versione su claude.ai. Preferiti e sincronizzazione dei progressi non sono disponibili. */
 (function(){
   if (window.claude) return;
   window.__STATIC = true;

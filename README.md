@@ -7,4 +7,4 @@ Dashboard per studiare AWS e Azure e seguire il mercato tech, in italiano.
 - **Licenze**: licenze Microsoft e cloud, in sette step.
 - **Mercato**: notizie, market share e radar delle startup.
 
-Questa è una versione statica: i dati del Mercato sono una fotografia del 27 novembre 2026 (cartella `data/`) e non si aggiornano. I progressi di studio si salvano solo nel browser.
+I dati del Mercato (cartella `data/`) vengono copiati ogni mattina dalla versione originale su claude.ai. Notizie e round si aggiornano ogni giorno, market share e radar delle startup ogni lunedì. I progressi di studio si salvano solo nel browser.
