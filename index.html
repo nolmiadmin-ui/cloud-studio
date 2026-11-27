@@ -551,7 +551,10 @@ button.mk-cd{cursor:pointer}button.mk-cd:hover{background:#1f2632}
 .mk-cd:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .mk-cal-leg{display:flex;gap:14px;margin-top:10px;font-size:12px;color:var(--muted)}.mk-cal-leg span{display:flex;align-items:center;gap:6px}
 .mk-cal-leg i{width:12px;height:12px;border-radius:50%;display:inline-block}.lg-u{border:2px solid var(--mkt)}.lg-o{background:#2a313c}
-@media (max-width:640px){.mk-cal{right:auto;left:50%;transform:translateX(-50%);position:fixed;top:auto;bottom:16px;width:min(320px,calc(100vw - 32px))}}
+@media (max-width:640px){.mk-cal,.mk-top .mk-cal{right:auto;left:50%;transform:translateX(-50%);position:fixed;top:auto;bottom:16px;width:min(320px,calc(100vw - 32px))}}
+.mk-upd.mk-top{text-align:left;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.mk-top .mk-ed{justify-content:flex-start}
+@media (min-width:641px){.mk-top .mk-cal{right:auto;left:0}}
 </style>
 
 <div class="wrap">
@@ -1950,8 +1953,8 @@ function mkCalBind(sel){const btn=$('mkCalBtn'),cal=$('mkCal');if(!btn||!cal)ret
  btn.onclick=()=>cal.hidden?open():close()}
 function viewMarket(){
  const d=MK.days,cur=d.find(x=>x.date===S.mday)||d[0];
- let h='<section class="panel view"><div class="ex-head"><div><span class="eyebrow sec-ey">Tech globale</span><h2>Cosa succede nel mondo tech</h2><p class="note" style="font-size:14px;max-width:62ch">Le notizie principali su big tech e startup, raccolte dal web e riassunte in italiano ogni mattina.</p></div>'+
-  (cur?'<div class="mk-upd"><span class="eyebrow">Edizione</span><div class="mk-ed"><b>'+esc(fmtDay(cur.date))+'</b>'+(d.length>1?'<button class="mk-cal-btn" id="mkCalBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Scegli un\'altra edizione dal calendario"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>'+(d.some(x=>x.date!==cur.date&&!MREAD.has(x.date))?'<i class="mk-cal-dot" aria-hidden="true"></i>':'')+'</button><div class="mk-cal" id="mkCal" role="dialog" aria-label="Calendario delle edizioni" hidden></div>':'')+'</div></div>':'')+'</div>';
+ let h='<section class="panel view">'+(cur?'<div class="mk-upd mk-top"><span class="eyebrow">Edizione</span><div class="mk-ed"><b>'+esc(fmtDay(cur.date))+'</b>'+(d.length>1?'<button class="mk-cal-btn" id="mkCalBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Scegli un\'altra edizione dal calendario"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>'+(d.some(x=>x.date!==cur.date&&!MREAD.has(x.date))?'<i class="mk-cal-dot" aria-hidden="true"></i>':'')+'</button><div class="mk-cal" id="mkCal" role="dialog" aria-label="Calendario delle edizioni" hidden></div>':'')+'</div></div>':'')+'<div class="ex-head"><div><span class="eyebrow sec-ey">Tech globale</span><h2>Cosa succede nel mondo tech</h2><p class="note" style="font-size:14px;max-width:62ch">Le notizie principali su big tech e startup, raccolte dal web e riassunte in italiano ogni mattina.</p></div>'+
+  '</div>';
  if(!cur){h+='<div class="soon">'+({loading:'Caricamento delle notizie…',slow:'Le notizie ci mettono più del solito ad arrivare.',off:'Le notizie si vedono solo aprendo la dashboard su claude.ai.',err:'Non riesco a leggere le notizie in questo momento.'}[MK.state]||'Il primo aggiornamento è in arrivo.')+'</div></section>';$('main').innerHTML=h;return}
  if(cur.brief)h+='<div class="mk-brief"><span class="eyebrow">In breve</span><p>'+esc(cur.brief)+'</p></div>';
  const items=cur.items||[],cats=Object.keys(MKC).filter(k=>items.some(x=>(MKC[x.cat]?x.cat:'altro')===k));
